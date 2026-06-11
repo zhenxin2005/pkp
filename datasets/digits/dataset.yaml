@@ -1,0 +1,7 @@
+# YOLO 扑克牌面数字识别数据集
+path: datasets/digits
+train: images/train
+val: images/train
+
+nc: 13
+names: ['1', '2', '3', '4', '5', '6', '7', 'ba', 'jiu', 'shi', 'J', 'Q', 'K']

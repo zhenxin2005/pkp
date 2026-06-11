@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扑克牌监控语音播报系统 - 客户需求文档</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', 'SimHei', sans-serif; line-height: 1.8; margin: 40px auto; max-width: 800px; padding: 0 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #3498db; margin-top: 30px; }
+        h3 { color: #2980b9; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; }
+        ul { margin: 10px 0; padding-left: 20px; }
+        .footer { text-align: center; color: #7f8c8d; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; }
+        .version { font-size: 0.9em; color: #95a5a6; }
+    </style>
+</head>
+<body>
+    <h1>扑克牌监控语音播报系统</h1>
+    <p class="version">客户需求文档 v1.0</p>
+
+    <h2>1. 项目概述</h2>
+    <p>本项目旨在开发一套<strong>扑克牌监控语音播报系统</strong>，通过视频监控技术实时识别画面中的扑克牌，并通过语音播报方式告知用户。系统将帮助用户实时了解牌局情况，提升监控效率。</p>
+
+    <h2>2. 核心功能需求</h2>
+
+    <h3>2.1 实时视频监控</h3>
+    <ul>
+        <li>支持多路视频源接入（本地摄像头、网络摄像头）</li>
+        <li>实时画面显示，无明显延迟</li>
+        <li>支持1080p及以上高清分辨率</li>
+    </ul>
+
+    <h3>2.2 扑克牌识别</h3>
+    <ul>
+        <li>支持标准扑克牌（52张）的实时识别</li>
+        <li>支持多角度、部分遮挡情况下的牌面识别</li>
+        <li>同时识别最多5张扑克牌</li>
+    </ul>
+
+    <h3>2.3 手环追踪</h3>
+    <ul>
+        <li>识别画面中发亮的手环</li>
+        <li>支持手环编号识别</li>
+        <li>最多同时追踪5个手环</li>
+    </ul>
+
+    <h3>2.4 语音播报</h3>
+    <ul>
+        <li>中文语音播报格式：<strong>"手环X 红桃A"</strong></li>
+        <li>检测到扑克牌时立即播报</li>
+        <li>清晰、自然的语音效果</li>
+    </ul>
+
+    <h3>2.5 用户界面</h3>
+    <ul>
+        <li>直观的图形化界面</li>
+        <li>实时显示监控画面</li>
+        <li>显示当前检测状态</li>
+    </ul>
+
+    <h2>3. 性能要求</h2>
+    <table>
+        <tr><th>指标</th><th>要求</th></tr>
+        <tr><td>检测延迟</td><td>&lt; 100毫秒</td></tr>
+        <tr><td>识别准确率</td><td>≥ 95%</td></tr>
+        <tr><td>支持视频路数</td><td>4-8路（1080p）</td></tr>
+        <tr><td>系统稳定性</td><td>7×24小时不间断运行</td></tr>
+    </table>
+
+    <h2>4. 运行环境要求</h2>
+    <ul>
+        <li><strong>操作系统</strong>：Windows 10/11</li>
+        <li><strong>CPU</strong>：Intel i5及以上</li>
+        <li><strong>内存</strong>：16GB及以上</li>
+        <li><strong>显卡</strong>：NVIDIA GPU，显存8GB及以上</li>
+    </ul>
+
+    <h2>5. 项目目标</h2>
+    <p>为用户提供一套高效、准确的扑克牌监控解决方案，实现：</p>
+    <ul>
+        <li>✅ 实时监控与识别</li>
+        <li>✅ 语音实时播报</li>
+        <li>✅ 长时间稳定运行</li>
+        <li>✅ 友好的用户界面</li>
+    </ul>
+
+    <div class="footer">
+        <p>文档版本：v1.0 | 创建日期：2026-05-09 | 作者：kshin</p>
+    </div>
+</body>
+</html>

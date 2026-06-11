@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扑克牌监控语音播报系统 - 图文介绍</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', sans-serif; background: #f5f5f5; min-height: 100vh; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; padding: 40px 20px; background: #ffffff; border: 2px solid #333; border-radius: 10px; margin-bottom: 20px; }
+        .header h1 { font-size: 2.2em; color: #1a1a1a; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 1.1em; }
+        .card { background: #ffffff; border: 2px solid #333; border-radius: 10px; padding: 30px; margin-bottom: 20px; }
+        .card h2 { color: #1a1a1a; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .card h2 .icon { font-size: 1.5em; }
+        .flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 20px 0; }
+        .flow-item { background: #1a1a1a; color: white; padding: 15px 20px; border-radius: 8px; text-align: center; font-weight: bold; min-width: 100px; }
+        .flow-arrow { font-size: 1.5em; color: #333; font-weight: bold; }
+        .demo-area { background: #333; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .demo-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #1a1a1a; border-radius: 8px; overflow: hidden; border: 2px solid #555; }
+        .hand { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: #00cc66; border: 3px solid #fff; box-shadow: 0 0 15px rgba(0,204,102,0.8); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2em; }
+        .card-item { position: absolute; width: 70px; height: 100px; background: #fff; border: 2px solid #333; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5em; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transform: rotate(-10deg); }
+        .card-item.red { color: #cc0000; background: #fff; }
+        .card-item.black { color: #1a1a1a; background: #f0f0f0; }
+        .speech { position: absolute; background: #fff; padding: 10px 15px; border-radius: 8px; font-size: 0.9em; color: #1a1a1a; box-shadow: 0 3px 10px rgba(0,0,0,0.3); border: 2px solid #333; font-weight: bold; }
+        .speech::after { content: ''; position: absolute; bottom: -10px; left: 20px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #fff; }
+        .speech::before { content: ''; position: absolute; bottom: -14px; left: 18px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 12px solid #333; z-index: -1; }
+        .hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .hw-item { background: #f8f8f8; padding: 25px; border: 2px solid #333; border-radius: 10px; text-align: center; }
+        .hw-item .icon { font-size: 3em; margin-bottom: 10px; }
+        .hw-item h3 { color: #1a1a1a; margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        .hw-item p { color: #333; font-size: 0.9em; line-height: 1.6; }
+        .feature-box { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+        .feature { flex: 1; min-width: 120px; background: #1a1a1a; color: white; padding: 20px; border-radius: 8px; text-align: center; border: 2px solid #333; }
+        .feature .num { font-size: 2em; font-weight: bold; }
+        .feature .label { font-size: 0.85em; opacity: 0.9; margin-top: 5px; }
+        .scene { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; justify-content: center; }
+        .scene-item { background: #f8f8f8; padding: 20px; border: 2px solid #333; border-radius: 10px; text-align: center; flex: 1; min-width: 120px; }
+        .scene-item .emoji { font-size: 2.5em; }
+        .scene-item p { margin-top: 10px; color: #1a1a1a; font-weight: bold; }
+        .footer { text-align: center; padding: 30px; color: #666; font-size: 0.9em; border-top: 2px solid #ccc; margin-top: 20px; }
+        .note { background: #fffde7; border-left: 5px solid #f0a000; padding: 15px; border-radius: 0 8px 8px 0; margin: 15px 0; border: 1px solid #f0a000; }
+        .note p { color: #333; }
+        .speaker-icon { display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>扑克牌监控语音播报系统</h1>
+            <p>智能识别 · 实时播报 · 直观易懂</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 工作原理</h2>
+            <div class="flow">
+                <div class="flow-item">[摄像头]</div>
+                <span class="flow-arrow">-></span>
+                <div class="flow-item">[智能分析]</div>
+                <span class="flow-arrow">-></span>
+                <div class="flow-item">[目标识别]</div>
+                <span class="flow-arrow">-></span>
+                <div class="flow-item">[关联匹配]</div>
+                <span class="flow-arrow">-></span>
+                <div class="flow-item">[语音播报]</div>
+            </div>
+            <p style="text-align: center; color: #333; margin-top: 15px; font-weight: bold;">系统自动识别手环和扑克牌，智能关联后即时语音播报</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 效果演示</h2>
+            <div class="demo-area">
+                <div class="demo-frame">
+                    <div class="hand" style="left: 15%; top: 35%;">1</div>
+                    <div class="hand" style="left: 70%; top: 45%;">2</div>
+                    <div class="hand" style="left: 45%; top: 70%;">3</div>
+                    <div class="card-item red" style="left: 22%; top: 50%;">红A</div>
+                    <div class="card-item black" style="left: 77%; top: 58%;">黑K</div>
+                    <div class="card-item red" style="left: 52%; top: 35%;">方7</div>
+                    <div class="speech" style="left: 25%; top: 5%;">SPK: 手环1 红桃A</div>
+                    <div class="speech" style="left: 65%; top: 5%;">SPK: 手环2 黑桃K</div>
+                    <div class="speech" style="left: 42%; top: 65%;">SPK: 手环3 方块7</div>
+                </div>
+            </div>
+            <div class="note">
+                <p><strong>图示说明：</strong> 系统实时检测手环编号和扑克牌，自动关联后通过语音播报 "手环X 花色+牌值"</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 核心功能</h2>
+            <div class="scene">
+                <div class="scene-item">
+                    <div class="emoji">[手]</div>
+                    <p>手环追踪</p>
+                </div>
+                <div class="scene-item">
+                    <div class="emoji">[牌]</div>
+                    <p>扑克识别</p>
+                </div>
+                <div class="scene-item">
+                    <div class="emoji">[链]</div>
+                    <p>智能关联</p>
+                </div>
+                <div class="scene-item">
+                    <div class="emoji">[音]</div>
+                    <p>语音播报</p>
+                </div>
+            </div>
+            <div class="feature-box">
+                <div class="feature">
+                    <div class="num">5</div>
+                    <div class="label">最多支持5张牌同时识别</div>
+                </div>
+                <div class="feature">
+                    <div class="num">5</div>
+                    <div class="label">最多追踪5个手环</div>
+                </div>
+                <div class="feature">
+                    <div class="num">95%+</div>
+                    <div class="label">识别准确率</div>
+                </div>
+                <div class="feature">
+                    <div class="num"><100ms</div>
+                    <div class="label">检测延迟</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 硬件配置</h2>
+            <div class="hw-grid">
+                <div class="hw-item">
+                    <div class="icon">[PC]</div>
+                    <h3>电脑主机</h3>
+                    <p>Intel i5 / i7 处理器<br>16GB+ 内存<br>Windows 10/11</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[GPU]</div>
+                    <h3>显卡</h3>
+                    <p>NVIDIA 显卡<br>8GB+ 显存<br>用于AI计算加速</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[Cam]</div>
+                    <h3>摄像头</h3>
+                    <p>1080P 高清<br>支持RTSP协议<br>网络或USB接口</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[Band]</div>
+                    <h3>发光手环</h3>
+                    <p>LED发光设计<br>编号清晰可见<br>建议绿色或红色</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 界面预览</h2>
+            <svg viewBox="0 0 800 450" style="width: 100%; border-radius: 8px; border: 2px solid #333;">
+                <rect width="800" height="450" fill="#fff" stroke="#333" stroke-width="2"/>
+                <rect x="10" y="40" width="520" height="350" fill="#f5f5f5" stroke="#333" rx="5"/>
+                <rect x="540" y="40" width="250" height="165" fill="#f5f5f5" stroke="#333" rx="5"/>
+                <rect x="540" y="215" width="250" height="175" fill="#f5f5f5" stroke="#333" rx="5"/>
+                <text x="20" y="25" fill="#333" font-size="14" font-weight="bold">扑克牌监控语音播报系统</text>
+                <circle cx="55" cy="55" r="25" fill="#00cc66" stroke="#333" stroke-width="2"/>
+                <text x="55" y="60" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">1</text>
+                <rect x="35" y="90" width="40" height="60" fill="#fff" stroke="#333" rx="3" transform="rotate(-5 55 120)"/>
+                <text x="55" y="125" fill="#cc0000" font-size="12" text-anchor="middle" font-weight="bold" transform="rotate(-5 55 120)">红A</text>
+                <circle cx="450" cy="200" r="25" fill="#00cc66" stroke="#333" stroke-width="2"/>
+                <text x="450" y="205" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">2</text>
+                <rect x="430" y="235" width="40" height="60" fill="#f0f0f0" stroke="#333" rx="3"/>
+                <text x="450" y="270" fill="#333" font-size="12" text-anchor="middle" font-weight="bold">黑K</text>
+                <text x="550" y="70" fill="#333" font-size="13" font-weight="bold">== 检测状态 ==</text>
+                <rect x="550" y="85" width="230" height="25" fill="#e8e8e8" stroke="#333" rx="3"/>
+                <text x="560" y="103" fill="#333" font-size="11" font-weight="bold">ON  运行中</text>
+                <rect x="550" y="120" width="230" height="25" fill="#e8e8e8" stroke="#333" rx="3"/>
+                <text x="560" y="138" fill="#333" font-size="11">检测到: 2 张牌</text>
+                <rect x="550" y="155" width="230" height="40" fill="#fff" stroke="#333" rx="3"/>
+                <text x="560" y="175" fill="#333" font-size="11" font-weight="bold">手环1: 红桃A</text>
+                <text x="560" y="190" fill="#333" font-size="11" font-weight="bold">手环2: 黑桃K</text>
+                <text x="550" y="250" fill="#333" font-size="13" font-weight="bold">== 性能指标 ==</text>
+                <rect x="550" y="265" width="230" height="25" fill="#e8e8e8" stroke="#333" rx="3"/>
+                <text x="560" y="283" fill="#333" font-size="11">帧率: 30 FPS</text>
+                <rect x="550" y="300" width="230" height="25" fill="#e8e8e8" stroke="#333" rx="3"/>
+                <text x="560" y="318" fill="#333" font-size="11">延迟: 45ms</text>
+                <rect x="550" y="335" width="230" height="40" fill="#fff" stroke="#333" rx="3"/>
+                <text x="560" y="355" fill="#333" font-size="11">GPU: RTX 3080</text>
+                <text x="700" y="355" fill="#333" font-size="11">78%</text>
+                <rect x="550" y="375" width="230" height="25" fill="#e8e8e8" stroke="#333" rx="3"/>
+                <text x="560" y="393" fill="#333" font-size="11">语音: 启用</text>
+            </svg>
+            <div class="note">
+                <p><strong>界面说明：</strong> 左侧为监控画面（显示手环和扑克牌），右侧为检测状态和系统性能指标</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">></span> 适用场景</h2>
+            <div class="hw-grid">
+                <div class="hw-item">
+                    <div class="icon">[场]</div>
+                    <h3>赌场监控</h3>
+                    <p>实时监控牌局</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[家]</div>
+                    <h3>家庭娱乐</h3>
+                    <p>牌局辅助播报</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[学]</div>
+                    <h3>教学培训</h3>
+                    <p>扑克牌识别教学</p>
+                </div>
+                <div class="hw-item">
+                    <div class="icon">[赛]</div>
+                    <h3>赛事监控</h3>
+                    <p>比赛实时分析</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>文档版本：v1.0 | 创建日期：2026-05-09 | 作者：kshin</p>
+        </div>
+    </div>
+</body>
+</html>

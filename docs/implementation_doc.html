@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扑克牌监控语音播报系统 - 需求实现文档</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', 'SimHei', sans-serif; line-height: 1.8; margin: 40px auto; max-width: 800px; padding: 0 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 10px; }
+        h2 { color: #27ae60; margin-top: 30px; }
+        h3 { color: #2ecc71; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; }
+        ul { margin: 10px 0; padding-left: 20px; }
+        .footer { text-align: center; color: #7f8c8d; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; }
+        .version { font-size: 0.9em; color: #95a5a6; }
+        .code { background-color: #f4f4f4; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; }
+        .feature-box { background-color: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>扑克牌监控语音播报系统</h1>
+    <p class="version">需求实现文档 v1.0</p>
+
+    <h2>1. 实现原理概述</h2>
+    <p>本系统基于<strong>计算机视觉</strong>和<strong>人工智能</strong>技术，通过以下核心步骤实现扑克牌的实时识别与播报：</p>
+
+    <h3>1.1 视频采集与处理</h3>
+    <p>系统通过摄像头实时采集视频画面，每秒钟处理30帧以上的图像数据，确保实时性。</p>
+
+    <h3>1.2 手环检测</h3>
+    <p>利用<strong>颜色识别技术</strong>，系统能够精准识别画面中发亮的手环。手环发出的特定颜色光（如绿色、红色）与周围环境形成鲜明对比，系统通过分析颜色特征快速定位手环位置，并识别手环编号。</p>
+
+    <h3>1.3 扑克牌识别</h3>
+    <p>采用<strong>深度学习算法</strong>对扑克牌进行实时识别。该算法经过大量扑克牌图片训练，能够准确识别52张标准扑克牌，支持多角度、部分遮挡等复杂场景。</p>
+
+    <h3>1.4 智能关联</h3>
+    <p>系统通过计算手环与扑克牌的位置关系，自动建立两者的关联，确定哪个手环持有者持有哪张扑克牌。</p>
+
+    <h3>1.5 语音播报</h3>
+    <p>当检测到新的扑克牌时，系统通过<strong>语音合成技术</strong>（TTS）将识别结果以中文语音形式播报出来。</p>
+
+    <h2>2. 系统架构</h2>
+    <div class="code">
+摄像头 → 视频采集 → 图像分析 → 手环检测 → 扑克牌识别 → 智能关联 → 语音播报
+                                              ↓
+                                         用户界面显示
+    </div>
+
+    <h2>3. 硬件要求</h2>
+
+    <h3>3.1 核心硬件配置</h3>
+    <table>
+        <tr><th>硬件</th><th>最低配置</th><th>推荐配置</th><th>说明</th></tr>
+        <tr><td><strong>CPU</strong></td><td>Intel Core i5</td><td>Intel Core i7</td><td>负责系统运行和逻辑处理</td></tr>
+        <tr><td><strong>内存</strong></td><td>16GB</td><td>32GB</td><td>处理高清视频和AI模型</td></tr>
+        <tr><td><strong>显卡</strong></td><td>NVIDIA GTX 1080 (8GB)</td><td>NVIDIA RTX 3080 (16GB)</td><td>加速AI推理计算</td></tr>
+        <tr><td><strong>硬盘</strong></td><td>256GB SSD</td><td>512GB SSD</td><td>安装系统和存储数据</td></tr>
+    </table>
+
+    <h3>3.2 摄像头要求</h3>
+    <table>
+        <tr><th>类型</th><th>分辨率要求</th><th>推荐型号</th></tr>
+        <tr><td>网络摄像头</td><td>1080p/30fps</td><td>Hikvision DS-2CD2T47G2-L</td></tr>
+        <tr><td>USB摄像头</td><td>1080p/30fps</td><td>Logitech C920e</td></tr>
+        <tr><td>支持协议</td><td>RTSP/ONVIF</td><td>-</td></tr>
+    </table>
+
+    <h3>3.3 手环设备</h3>
+    <table>
+        <tr><th>要求</th><th>说明</th></tr>
+        <tr><td>发光颜色</td><td>建议使用绿色或红色LED</td></tr>
+        <tr><td>亮度</td><td>足够明亮，便于识别</td></tr>
+        <tr><td>编号方式</td><td>建议使用数字编号（1-9）</td></tr>
+    </table>
+
+    <h3>3.4 音频设备</h3>
+    <table>
+        <tr><th>设备类型</th><th>要求</th></tr>
+        <tr><td>扬声器</td><td>普通电脑音箱或耳机</td></tr>
+        <tr><td>麦克风</td><td>可选，用于语音控制（如需要）</td></tr>
+    </table>
+
+    <h3>3.5 网络要求（多路监控时）</h3>
+    <table>
+        <tr><th>带宽要求</th><th>说明</th></tr>
+        <tr><td>单路摄像头</td><td>≥ 2Mbps</td></tr>
+        <tr><td>4路摄像头</td><td>≥ 8Mbps</td></tr>
+        <tr><td>8路摄像头</td><td>≥ 16Mbps</td></tr>
+    </table>
+
+    <h2>4. 软件环境</h2>
+    <table>
+        <tr><th>软件</th><th>版本</th><th>说明</th></tr>
+        <tr><td>操作系统</td><td>Windows 10/11 64位</td><td>系统运行平台</td></tr>
+        <tr><td>显卡驱动</td><td>NVIDIA Studio Driver</td><td>优化AI计算性能</td></tr>
+    </table>
+
+    <h2>5. 部署方案</h2>
+
+    <h3>5.1 单机部署（推荐）</h3>
+    <ul>
+        <li>将系统安装在一台高性能计算机上</li>
+        <li>直接连接本地摄像头或通过网络接入远程摄像头</li>
+        <li>适合中小型监控场景（1-4路摄像头）</li>
+    </ul>
+
+    <h3>5.2 分布式部署（可选）</h3>
+    <ul>
+        <li>使用多台计算机分别处理不同摄像头</li>
+        <li>通过网络汇总到主服务器</li>
+        <li>适合大型监控场景（5-8路及以上摄像头）</li>
+    </ul>
+
+    <h2>6. 系统特点</h2>
+
+    <div class="feature-box">
+        <h3>6.1 实时性</h3>
+        <ul>
+            <li>检测延迟低于100毫秒</li>
+            <li>每秒钟处理30帧以上图像</li>
+        </ul>
+    </div>
+
+    <div class="feature-box">
+        <h3>6.2 准确性</h3>
+        <ul>
+            <li>扑克牌识别准确率≥95%</li>
+            <li>支持多角度、部分遮挡识别</li>
+        </ul>
+    </div>
+
+    <div class="feature-box">
+        <h3>6.3 稳定性</h3>
+        <ul>
+            <li>支持7×24小时不间断运行</li>
+            <li>自动恢复机制，异常自动重启</li>
+        </ul>
+    </div>
+
+    <div class="feature-box">
+        <h3>6.4 易用性</h3>
+        <ul>
+            <li>直观的图形化界面</li>
+            <li>一键启动，无需专业知识</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>文档版本：v1.0 | 创建日期：2026-05-09 | 作者：kshin</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+
+video:
+  sources:
+    - name: "摄像头1"
+      url: 0
+    - name: "网络摄像头"
+      url: "rtsp://192.168.1.100:554/stream"
+  frame_width: 1920
+  frame_height: 1080
+  fps: 30
+
+number_recognition:
+  confidence_threshold: 0.2
+  max_numbers: 5
+  skip_frames: 0
+  resize_scale: 0.85
+
+tts:
+  rate: 150
+  enabled: true
+
+gui:
+  window_width: 1280
+  window_height: 720

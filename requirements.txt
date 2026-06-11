@@ -1,0 +1,16 @@
+opencv-python>=4.8.0
+easyocr>=1.7
+pyttsx3>=2.90
+PyQt6>=6.5.0
+PyYAML>=6.0
+numpy>=1.24.0
+# ── GPU 加速 ──────────────────────────────────
+# EasyOCR 底层依赖 PyTorch。CPU 推理约 500ms/帧，GPU（NVIDIA CUDA）约 80ms/帧。
+# pip 默认装的 torch 是 CPU 版。如需 GPU 加速，换成以下命令手动安装：
+#
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#
+# 确认 GPU 可用：
+#   python -c "import torch; print('CUDA:', torch.cuda.is_available())"
+# 输出 True 即成功。AMD/Intel 显卡暂不支持。
+# ───────────────────────────────────────────────
