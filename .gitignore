@@ -27,3 +27,9 @@ Thumbs.db
 
 # Check result
 check_result.txt
+
+# System symlink (junction to C:\)
+%SystemDrive%/
+
+# DeepSeek pastes
+.deepseek/
